@@ -1,0 +1,164 @@
+/* === 전체 리셋 === */
+/* 모든 요소의 기본 여백/패딩 제거, padding 계산 방식 통일 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  display: flex;          /* 사이드바와 지도를 가로로 나란히 배치 */
+  height: 100vh;          /* 화면 전체 높이 사용 */
+  font-family: -apple-system, "Segoe UI", sans-serif;
+}
+
+/* === 왼쪽 사이드바 === */
+#sidebar {
+  position: relative;
+  width: 360px;           /* 고정 너비 */
+  padding: 20px;
+  background: #f8f9fa;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;       /* 내용이 길어지면 세로 스크롤 */
+}
+
+h1 { margin-bottom: 20px; font-size: 20px; }
+
+/* === 검색 박스 (출발지/도착지 공용) === */
+.search-box { 
+  margin-bottom: 16px; 
+  position: relative;     /* 자식 .results의 절대 위치 기준이 될 수 있게 */
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* 입력창 기본 스타일 */
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* 입력창 포커스됐을 때 카카오 노란색으로 강조 */
+input[type="text"]:focus {
+  outline: none;
+  border-color: #FEE500;
+  box-shadow: 0 0 0 3px rgba(254, 229, 0, 0.3);
+}
+
+/* === 검색 결과 드롭다운 === */
+.results {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  margin-top: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  display: none;          /* 기본은 숨김, .active 클래스가 붙으면 보임 */
+}
+
+/* JS에서 active 클래스 토글하여 보임/숨김 제어 */
+.results.active { display: block; }
+
+/* 결과 항목 하나 */
+.result-item {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.result-item:hover { background: #f0f0f0; }
+.result-item .name { font-weight: 600; }
+.result-item .address { color: #888; font-size: 12px; margin-top: 2px; }
+
+/* === 경로 찾기 버튼 === */
+#searchBtn {
+  width: 100%;
+  padding: 12px;
+  background: #3182f6;   /* 토스 블루 느낌 */
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+#searchBtn:hover { background: #1e6cd9; }
+/* 로딩 중일 때 비활성화 스타일 */
+#searchBtn:disabled { background: #aaa; cursor: not-allowed; }
+
+/* === 경로 결과 카드 === */
+.route-info {
+  margin-top: 20px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  display: none;          /* 검색 전엔 숨김 */
+}
+
+.route-info.active { display: block; }
+
+.route-info .label { font-size: 12px; color: #888; }
+.route-info .value { font-size: 18px; font-weight: 700; margin: 4px 0 12px; }
+
+/* === 지도 === */
+#map {
+  flex: 1;                /* 사이드바를 제외한 나머지 너비를 모두 차지 */
+  height: 100%;
+}
+/* === EV 섹션 === */
+.ev-section { margin-top:12px;padding:14px;background:#fff;border:1px solid #ddd;border-radius:8px; }
+.ev-radius-row { display:flex;justify-content:space-between;align-items:center;margin-bottom:8px; }
+.ev-label { font-size:13px;font-weight:600;color:#555; }
+#ev-radius-label { font-size:13px;font-weight:700;color:#3182f6; }
+.radius-slider { width:100%;accent-color:#3182f6;margin-bottom:10px;cursor:pointer; }
+#ev-btn { width:100%;padding:10px;background:#3182f6;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;transition:background 0.2s; }
+#ev-btn:hover { background:#1e6cd9; }
+#ev-btn:disabled { background:#aaa;cursor:not-allowed; }
+
+/* === EV 리스트 섹션 === */
+.ev-list-section { margin-top:10px;background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden; }
+.ev-list-header { padding:10px 12px 6px;background:#f8f9fa;border-bottom:1px solid #eee; }
+.ev-list-header > span { display:block;font-size:13px;font-weight:700;color:#333;margin-bottom:6px; }
+.ev-list-filter { display:flex;gap:4px;flex-wrap:wrap; }
+.filter-btn { padding:3px 7px;font-size:11px;font-weight:600;border:1px solid #ccc;border-radius:4px;background:#fff;color:#666;cursor:pointer;transition:all 0.15s; }
+.filter-btn.active { background:#3182f6;color:#fff;border-color:#3182f6; }
+
+/* 사업자 범례 */
+.ev-legend { display:flex;flex-wrap:wrap;gap:6px;padding:7px 12px;background:#fafafa;border-bottom:1px solid #eee; }
+.legend-item { display:flex;align-items:center;gap:3px;font-size:11px;color:#555; }
+
+/* 리스트 */
+.ev-list { max-height:280px;overflow-y:auto; }
+.ev-list-item { display:flex;align-items:center;padding:8px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background 0.15s;gap:8px; }
+.ev-list-item:last-child { border-bottom:none; }
+.ev-list-item:hover { background:#f0f6ff; }
+.ev-list-item.highlighted { background:#e8f0fe; }
+
+.ev-busi-dot { width:10px;height:10px;border-radius:50%;flex-shrink:0; }
+
+.ev-item-info { flex:1;min-width:0; }
+.ev-item-name { font-size:12px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+.ev-item-busi { font-size:10px;color:#888;margin-top:1px; }
+.ev-item-addr { font-size:11px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+
+.ev-item-badges { display:flex;flex-direction:column;gap:3px;flex-shrink:0; }
+.ev-item-badge { font-size:10px;font-weight:700;padding:2px 5px;border-radius:3px;text-align:center;white-space:nowrap; }
+.ev-item-badge.fast       { background:#ebf3ff;color:#3182f6; }
+.ev-item-badge.slow       { background:#e8f8ef;color:#27ae60; }
+.ev-item-badge.available  { background:#e8f8ef;color:#27ae60; }
+.ev-item-badge.unavailable{ background:#fdecea;color:#e74c3c; }
+
+/* 리사이즈 핸들 */
+#resize-handle { position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:col-resize;z-index:100;background:transparent; }
+#resize-handle:hover, #resize-handle.dragging { background:rgba(49,130,246,0.2); }
+#resize-handle::after { content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:2px;height:40px;border-radius:2px;background:#bbb; }
+#resize-handle:hover::after, #resize-handle.dragging::after { background:#3182f6; }

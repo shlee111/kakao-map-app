@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>카카오 길찾기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="sidebar">
+    <div id="resize-handle"></div>
+    <h1>🗺️ 길찾기</h1>
+    <div class="search-box">
+      <label>출발지</label>
+      <input type="text" id="originInput" placeholder="예: 서울역" />
+      <div id="originResults" class="results"></div>
+    </div>
+    <div class="search-box">
+      <label>도착지</label>
+      <input type="text" id="destInput" placeholder="예: 강남역" />
+      <div id="destResults" class="results"></div>
+    </div>
+    <button id="searchBtn">경로 찾기</button>
+
+    <div class="ev-section">
+      <div class="ev-radius-row">
+        <label class="ev-label">⚡ EV 충전소 반경</label>
+        <span id="ev-radius-label">5 km</span>
+      </div>
+      <input type="range" id="ev-radius-slider" min="1" max="20" value="5" step="1" class="radius-slider" />
+      <button id="ev-btn">⚡ 기준점 찍기</button>
+    </div>
+
+    <div id="ev-list-section" class="ev-list-section" style="display:none;">
+      <div class="ev-list-header">
+        <span id="ev-list-title">충전소 목록</span>
+        <div class="ev-list-filter">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="available">충전가능</button>
+          <button class="filter-btn" data-filter="fast">⚡급속</button>
+          <button class="filter-btn" data-filter="slow">🔌완속</button>
+        </div>
+      </div>
+      <!-- 사업자 범례 (동적 생성) -->
+      <div id="ev-busi-legend" class="ev-legend"></div>
+      <div id="ev-list" class="ev-list"></div>
+    </div>
+
+    <div id="routeInfo" class="route-info"></div>
+  </div>
+  <div id="map"></div>
+  <script src="app.js"></script>
+</body>
+</html>
